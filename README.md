@@ -1899,3 +1899,86 @@ Para un conjunto de 25 abstracts sobre "generative AI":
 - **Average Linkage (CCC=0.82)**: Equilibra ambas perspectivas.
 
 **Recomendación**: Complete Linkage por su mayor CCC y clusters más interpretables.
+
+---
+
+# Requerimiento 5: Análisis Visual de la Producción Científica
+
+## Descripción General
+
+Este requerimiento implementa un módulo de visualización avanzada para analizar gráficamente la producción académica y científica obtenida en los pasos anteriores. Proporciona una perspectiva clara y rápida sobre métricas geográficas, de contenido y temporales de la colección de artículos.
+
+Las visualizaciones generadas son:
+1. **Mapa de Calor (Geográfico)**: Distribución global de artículos basándose en el país de afiliación del primer autor.
+2. **Nube de Palabras (Word Cloud)**: Representación visual dinámica de los términos más frecuentes en los abstracts y keywords de los estudios.
+3. **Línea Temporal (Timeline)**: Evolución cronológica de las publicaciones de manera global y desglosada por las 5 principales revistas/fuentes.
+4. **Reporte Consolidado PDF**: Exportación de las tres visualizaciones anteriores a un documento PDF único para fácil distribución y presentación.
+
+### Objetivo
+
+Convertir los datos tabulares y textuales en gráficos interpretables, revelando las tendencias geográficas, temáticas y temporales del área de "Inteligencia Artificial Generativa".
+
+---
+
+## 🛠️ Tecnologías y Algoritmos Utilizados
+
+### Librerías de Visualización y Análisis
+- **plotly.express**: Creación interactiva y renderizado del mapa de calor geográfico (Choropleth).
+- **wordcloud**: Algoritmo para la generación dinámica de la nube de palabras a partir de frecuencias de texto.
+- **matplotlib (pyplot & PdfPages)**: Generación de gráficos de línea temporal y exportación combinada de múltiples figuras a formato PDF.
+- **pandas & numpy**: Manipulación de datos, agrupación (groupby) para las series de tiempo y manejo de datos faltantes/nulos.
+- **pycountry**: Identificación y estandarización de nombres de países para la proyección en el mapa.
+
+---
+
+## 🔄 Detalles de Implementación
+
+### 1. Mapa de Calor (Distribución Geográfica)
+- **Algoritmo de Extracción**: 
+  - Se identifica la afiliación o "address" ("país") extraída de los artículos (normalmente a partir del primer autor o la metadata).
+  - Se aplica un **algoritmo de detección de país** combinando un diccionario de alias comunes (`USA`, `UK`, `South Korea`, etc.) con el catálogo oficial provisto por la librería `pycountry` (`COUNTRY_LOOKUP`).
+- **Renderizado**: Se utiliza la función `choropleth` de Plotly Express, mapeando el conteo de artículos por país a una escala de color continua (`YlOrRd`), donde los colores más intensos representan los países con mayor producción científica.
+
+### 2. Nube de Palabras Dinámica
+- **Algoritmo de Procesamiento**:
+  - Se concatenan todos los `abstracts` y `keywords` de la base de datos en un único gran corpus de texto.
+  - La nube de palabras se genera de manera dinámica; es decir, cada vez que se agregan nuevos artículos al CSV de entrada (`unique_entries.csv`), la representación se recalcula considerando las nuevas frecuencias léxicas.
+- **Visualización**: Se utiliza la librería `wordcloud` configurada para dibujar las palabras más recurrentes en tamaños directamente proporcionales a su frecuencia. Luego se renderiza usando `matplotlib`.
+
+### 3. Línea Temporal de Publicaciones
+- **Algoritmo Temporal**:
+  - Se limpia y convierte la columna `year` a formato numérico, filtrando artículos sin fecha.
+  - Para identificar la fuente de publicación, se prioriza la columna `journal`; si no está disponible, se hace un fallback a la columna `booktitle`.
+  - Se realizan dos operaciones de agrupación (`groupby`): una para el total general de publicaciones por año, y otra para obtener el Top 5 de las fuentes más recurrentes a lo largo del tiempo.
+- **Visualización**: Se generan dos gráficos de líneas compartiendo el eje X (Años) utilizando `matplotlib`. Esto permite observar tanto el crecimiento general del campo como el comportamiento de las principales revistas en la misma ventana de tiempo.
+
+### 4. Exportación a PDF
+- **Procedimiento**:
+  - Las tres gráficas generadas previamente se guardan como imágenes estáticas `.png`.
+  - Mediante la clase `PdfPages` de `matplotlib.backends.backend_pdf`, se crea un único documento iterando sobre las imágenes generadas, donde cada figura se agrega como una página completa del archivo final (`visual_report.pdf`).
+
+---
+
+## 🚀 Cómo Ejecutar el Análisis Visual
+
+### Mediante el Menú Principal
+El análisis visual está completamente integrado en el flujo principal del proyecto.
+
+```bash
+python main.py
+```
+Seleccione la opción **`7. Analisis visual de produccion cientifica`**.
+
+### Ejecución Independiente por Consola
+Se puede ejecutar el script dedicado pasando argumentos personalizados (como la ruta del CSV o del directorio de salida):
+
+```bash
+python run_visual_production_analysis.py --csv data/processed/unique_entries.csv --output visual_results
+```
+
+**Salida Esperada**:
+El sistema creará un directorio de salida (por defecto `visual_results/`) conteniendo:
+- `geo_heatmap.png`
+- `word_cloud.png`
+- `timeline.png`
+- `visual_report.pdf` (Reporte consolidado)

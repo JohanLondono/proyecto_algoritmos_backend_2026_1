@@ -1,4 +1,0 @@
-Evaluación del clustering: Single Linkage con cosine
-Fecha: 2025-09-15 22:55:18
-
-cophenetic_correlation: 0.041997988824200375

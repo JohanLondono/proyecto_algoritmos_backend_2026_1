@@ -245,6 +245,29 @@ def run_clustering():
         import traceback
         traceback.print_exc()
 
+
+def run_visual_production():
+    """
+    Ejecuta el analisis visual de produccion cientifica.
+    """
+    print("\n=== ANALISIS VISUAL DE PRODUCCION CIENTIFICA ===")
+
+    if not check_csv_exists():
+        return
+
+    try:
+        from src.analysis.production_visualizer import run_visual_production_analysis
+        results = run_visual_production_analysis(UNIQUE_ENTRIES_FILE, 'visual_results')
+        print("\n✅ Analisis visual completado.")
+        print(f"Mapa de calor: {results.get('heatmap')}")
+        print(f"Nube de palabras: {results.get('word_cloud')}")
+        print(f"Linea temporal: {results.get('timeline')}")
+        print(f"PDF: {results.get('pdf')}")
+    except Exception as e:
+        print(f"\n❌ Error al ejecutar el analisis visual: {e}")
+        import traceback
+        traceback.print_exc()
+
 def show_menu():
     """
     Muestra el menú principal y maneja la selección del usuario.
@@ -260,6 +283,7 @@ def show_menu():
         print("4. Análisis de frecuencia de palabras")
         print("5. Actividad de ordenamiento")
         print("6. Clustering jerárquico de abstracts")
+        print("7. Analisis visual de produccion cientifica")
         print("0. Salir")
         
         try:
@@ -280,6 +304,8 @@ def show_menu():
                 run_sorting_activity()
             elif choice == 6:
                 run_clustering()
+            elif choice == 7:
+                run_visual_production()
             else:
                 print("\n❌ Opción no válida. Por favor, seleccione una opción del menú.")
                 
@@ -303,7 +329,7 @@ def main():
     parser = argparse.ArgumentParser(description='Sistema de Análisis de Artículos Científicos')
     
     parser.add_argument('--mode', type=str, 
-                      choices=['process', 'scrape', 'similarity', 'frequency', 'sorting', 'clustering'],
+                      choices=['process', 'scrape', 'similarity', 'frequency', 'sorting', 'clustering', 'visual'],
                       help='Modo de ejecución: procesar datos, hacer scraping, analizar similitud, frecuencia, ejecutar ordenamiento o clustering jerárquico')
                       
     parser.add_argument('--query', type=str, 
@@ -332,6 +358,8 @@ def main():
             run_sorting_activity()
         elif args.mode == 'clustering':
             run_clustering()
+        elif args.mode == 'visual':
+            run_visual_production()
     else:
         # Si no hay argumentos, mostrar el menú interactivo
         show_menu()

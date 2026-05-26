@@ -26,3 +26,9 @@ regex  # Procesamiento avanzado de expresiones regulares
 # Análisis de Similitud Textual - Modelos de IA
 gensim  # Para Word2Vec y modelos de embedding de palabras
 sentence-transformers  # Para modelos BERT de embedding de frases
+
+# Requerimiento 5 - Analisis visual de produccion cientifica
+wordcloud
+plotly
+kaleido
+pycountry

@@ -517,3 +517,8 @@ Este análisis proporciona información valiosa sobre la frecuencia
 de términos relacionados con "Concepts of Generative AI in Education" 
 en la literatura científica, además de descubrir nuevas palabras 
 asociadas que podrían no ser evidentes a simple vista.
+
+
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
