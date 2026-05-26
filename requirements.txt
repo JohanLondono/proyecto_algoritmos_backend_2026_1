@@ -1,0 +1,28 @@
+# Manipulación y análisis de datos
+pandas
+
+# Lectura de archivos bibliográficos
+bibtexparser
+
+# Computación científica y numérica (especialmente para clustering)
+numpy
+scikit-learn
+
+# Procesamiento de Lenguaje Natural (para los abstracts)
+nltk
+
+# Visualización de datos
+matplotlib
+scipy
+seaborn  # Visualizaciones estadísticas avanzadas para los mapas de calor y gráficos de distribución
+
+# Web Scraping
+selenium
+webdriver-manager
+
+# Análisis de Similitud Textual - Modelos Clásicos
+regex  # Procesamiento avanzado de expresiones regulares
+
+# Análisis de Similitud Textual - Modelos de IA
+gensim  # Para Word2Vec y modelos de embedding de palabras
+sentence-transformers  # Para modelos BERT de embedding de frases

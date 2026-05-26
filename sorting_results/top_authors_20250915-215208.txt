@@ -1,0 +1,26 @@
+ANÁLISIS DE AUTORES MÁS FRECUENTES
+============================================================
+
+Fecha y hora: 2025-09-15 21:52:08
+Total de publicaciones analizadas: 5154
+Total de autores únicos: 12907
+
+TOP AUTORES:
+------------------------------------------------------------
+Posición   Autor                                    Publicaciones   Porcentaje
+------------------------------------------------------------
+1          Wang, Y.                                 51              0.99%
+2          Wang, X.                                 41              0.80%
+3          Zhang, Y.                                30              0.58%
+4          Liu, Y.                                  29              0.56%
+5          Li, Y.                                   26              0.50%
+6          Wang, J.                                 25              0.49%
+7          Li, X.                                   24              0.47%
+8          Liu, J.                                  23              0.45%
+9          Zhang, X.                                23              0.45%
+10         Liu, H.                                  22              0.43%
+11         Wang, H.                                 21              0.41%
+12         Chen, Y.                                 21              0.41%
+13         Tedre, M.                                21              0.41%
+14         Chang, C.                                20              0.39%
+15         Zhang, S.                                20              0.39%

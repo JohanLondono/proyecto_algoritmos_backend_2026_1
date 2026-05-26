@@ -1,0 +1,21 @@
+Comparación de algoritmos de clustering con métrica cosine
+Fecha: 2025-09-15 22:53:45
+
+
+Algoritmo: Single Linkage
+Dendrograma: clustering_results/dendrograms/single_linkage_cosine_20250915-225320.png
+Métricas de evaluación:
+  - cophenetic_correlation: 0.041997988824200375
+
+Algoritmo: Complete Linkage
+Dendrograma: clustering_results/dendrograms/complete_linkage_cosine_20250915-225320.png
+Métricas de evaluación:
+  - cophenetic_correlation: 0.49391461361726496
+
+Algoritmo: Average Linkage
+Dendrograma: clustering_results/dendrograms/average_linkage_cosine_20250915-225320.png
+Métricas de evaluación:
+  - cophenetic_correlation: 0.6709884073437908
+
+Mejor algoritmo según correlación cofenética: Average Linkage
+Valor de correlación cofenética: 0.6709884073437908

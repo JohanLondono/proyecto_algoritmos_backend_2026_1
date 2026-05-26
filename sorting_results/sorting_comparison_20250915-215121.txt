@@ -1,0 +1,23 @@
+COMPARACIÓN DE ALGORITMOS DE ORDENAMIENTO
+============================================================
+
+Fecha y hora: 2025-09-15 21:51:21
+Cantidad de registros total: 5154
+Muestra utilizada: 5154 registros
+
+RESULTADOS:
+------------------------------------------------------------
+Posición   Algoritmo            Complejidad     Tiempo (s)      Eficiencia     
+------------------------------------------------------------
+1          Pigeonholesort       O(n + range)    0.010208        1.00x
+2          Timsort              O(n log n)      0.010254        1.00x
+3          Bitonicsort          O(n log² n)     0.014865        1.46x
+4          Radixsort            O(nk)           0.015285        1.50x
+5          Bucketsort           O(n + k)        0.019783        1.94x
+6          Quicksort            O(n log n) - O(n²) 0.105366        10.32x
+7          Treesort             O(n log n) - O(n²) 0.119966        11.75x
+8          Heapsort             O(n log n)      0.154781        15.16x
+9          Combsort             O(n log n) - O(n²) 0.220132        21.57x
+10         Binaryinsertionsort  O(n²)           0.834771        81.78x
+11         Selectionsort        O(n²)           17.928152       1756.34x
+12         Gnomesort            O(n²)           20.134561       1972.50x

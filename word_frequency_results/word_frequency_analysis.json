@@ -1,0 +1,234 @@
+{
+  "category": "Concepts of Generative AI in Education",
+  "category_words": [
+    "Generative models",
+    "Prompting",
+    "Machine learning",
+    "Multimodality",
+    "Fine-tuning",
+    "Training data",
+    "Algorithmic bias",
+    "Explainability",
+    "Transparency",
+    "Ethics",
+    "Privacy",
+    "Personalization",
+    "Human-AI interaction",
+    "AI literacy",
+    "Co-creation"
+  ],
+  "category_frequencies": {
+    "Generative models": 9,
+    "Prompting": 9,
+    "Machine learning": 382,
+    "Multimodality": 2,
+    "Fine-tuning": 21,
+    "Training data": 18,
+    "Algorithmic bias": 1,
+    "Explainability": 13,
+    "Transparency": 17,
+    "Ethics": 2,
+    "Privacy": 87,
+    "Personalization": 19,
+    "Human-AI interaction": 1,
+    "AI literacy": 56,
+    "Co-creation": 5
+  },
+  "associated_words": {
+    "tfidf": [
+      [
+        "student",
+        439.4839722023979
+      ],
+      [
+        "system",
+        378.62608449644523
+      ],
+      [
+        "thinking",
+        331.259149433147
+      ],
+      [
+        "computational",
+        311.4028981097614
+      ],
+      [
+        "based",
+        297.29147749414665
+      ],
+      [
+        "method",
+        265.73919250739556
+      ],
+      [
+        "design",
+        265.6841710514865
+      ],
+      [
+        "problem",
+        252.2190204291019
+      ],
+      [
+        "computer",
+        244.5943887864119
+      ],
+      [
+        "programming",
+        237.03260680575133
+      ],
+      [
+        "technology",
+        233.09648345493935
+      ],
+      [
+        "approach",
+        227.34268954102103
+      ],
+      [
+        "process",
+        225.80320414335347
+      ],
+      [
+        "result",
+        221.06607071915388
+      ],
+      [
+        "education",
+        215.52727617727027
+      ]
+    ],
+    "bigram": [
+      [
+        "adaptivity",
+        12.720334274824745
+      ],
+      [
+        "publishing",
+        11.813443679216226
+      ],
+      [
+        "adversarial",
+        10.874572372653102
+      ],
+      [
+        "preserving",
+        10.717963370361996
+      ],
+      [
+        "protection",
+        10.077859315448379
+      ],
+      [
+        "gnn",
+        9.194792860363133
+      ],
+      [
+        "corp",
+        9.13537177410359
+      ],
+      [
+        "teachable",
+        9.135371774103588
+      ],
+      [
+        "program",
+        8.466424603366034
+      ],
+      [
+        "humanlike",
+        8.398406179937382
+      ],
+      [
+        "hri",
+        8.367233891247214
+      ],
+      [
+        "race",
+        8.316911061946682
+      ],
+      [
+        "gender",
+        8.166250373990835
+      ],
+      [
+        "hci",
+        8.002237074467967
+      ],
+      [
+        "man",
+        7.942726696161193
+      ]
+    ],
+    "word2vec": [
+      [
+        "knowledge",
+        0.3286723838628907
+      ],
+      [
+        "methodology",
+        0.30890599005904634
+      ],
+      [
+        "experimentation",
+        0.3047818255267645
+      ],
+      [
+        "complexity",
+        0.30223494650501953
+      ],
+      [
+        "enables",
+        0.3020597999229243
+      ],
+      [
+        "tool",
+        0.30100405365718824
+      ],
+      [
+        "creativity",
+        0.30071447583797734
+      ],
+      [
+        "context",
+        0.299524909449055
+      ],
+      [
+        "dynamic",
+        0.2986601804824252
+      ],
+      [
+        "analysis",
+        0.29726426043596704
+      ],
+      [
+        "innovation",
+        0.29698727868105235
+      ],
+      [
+        "practical",
+        0.29669706631255777
+      ],
+      [
+        "organizational",
+        0.29654298487462494
+      ],
+      [
+        "measurement",
+        0.2960123325158891
+      ],
+      [
+        "awareness",
+        0.2951234174206069
+      ]
+    ]
+  },
+  "precision_scores": {
+    "tfidf": 0.2438631151345346,
+    "bigram": 0.11069607114505996,
+    "word2vec": 0.3016790603695993
+  },
+  "best_method": {
+    "name": "word2vec",
+    "score": 0.3016790603695993
+  }
+}
