@@ -20,7 +20,7 @@ print("Verificando recursos de NLTK necesarios...")
 # Intentar cargar stopwords (usualmente esto funciona bien)
 try:
     nltk.data.find('corpora/stopwords')
-    print("✓ Recurso NLTK 'stopwords' disponible")
+    print("[OK] Recurso NLTK 'stopwords' disponible")
 except LookupError:
     print("Descargando recurso 'stopwords'...")
     nltk.download('stopwords', quiet=True)
@@ -28,7 +28,7 @@ except LookupError:
 # Intentar cargar wordnet para lematización
 try:
     nltk.data.find('corpora/wordnet')
-    print("✓ Recurso NLTK 'wordnet' disponible")
+    print("[OK] Recurso NLTK 'wordnet' disponible")
 except LookupError:
     print("Descargando recurso 'wordnet'...")
     nltk.download('wordnet', quiet=True)
@@ -36,9 +36,9 @@ except LookupError:
 # Preparar stopwords en inglés
 try:
     english_stopwords = set(stopwords.words('english'))
-    print("✓ Stopwords en inglés cargadas correctamente")
+    print("[OK] Stopwords en inglés cargadas correctamente")
 except:
-    print("⚠️ No se pudieron cargar las stopwords. Usando un conjunto predefinido.")
+    print("[WARNING] No se pudieron cargar las stopwords. Usando un conjunto predefinido.")
     # Lista predefinida de stopwords comunes en inglés como respaldo
     english_stopwords = {
         'i', 'me', 'my', 'myself', 'we', 'our', 'ours', 'ourselves', 'you', 'your', 

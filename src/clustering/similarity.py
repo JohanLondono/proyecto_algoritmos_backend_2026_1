@@ -107,6 +107,7 @@ def calculate_similarity_matrix(vectors: np.ndarray, metric: str = 'cosine') -> 
     # Si llegamos aquí, tenemos scipy disponible
     # Para distancias (euclidiana, manhattan, jaccard), valores más bajos = más similares
     # Convertimos a similitud: similitud = 1 / (1 + distancia)
-    distance_matrix = squareform(pdist(vectors, metric=metric))
+    scipy_metric = 'cityblock' if metric == 'manhattan' else metric
+    distance_matrix = squareform(pdist(vectors, metric=scipy_metric))
     similarity_matrix = 1 / (1 + distance_matrix)
     return similarity_matrix

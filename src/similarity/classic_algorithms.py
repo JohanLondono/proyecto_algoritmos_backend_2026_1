@@ -492,6 +492,7 @@ def explain_jaro_winkler(text1: str, text2: str) -> dict:
         'prefix_length': prefix_len,
         'scale_factor': 0.1,  # Factor estándar
         'jaro_winkler_similarity': jaro_winkler,
+        'similarity': jaro_winkler,
         'match_details': match_details,
         'computation': f"Jaro-Winkler = {jaro:.4f} + {prefix_len} * 0.1 * (1 - {jaro:.4f}) = {jaro_winkler:.4f}"
     }

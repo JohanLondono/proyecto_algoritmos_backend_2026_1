@@ -32,3 +32,5 @@ wordcloud
 plotly
 kaleido
 pycountry
+
+streamlit
